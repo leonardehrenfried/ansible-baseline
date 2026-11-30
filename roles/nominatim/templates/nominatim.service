@@ -30,7 +30,7 @@ ExecStart=podman run --rm --name ${CONTAINER_NAME} \
   -v nominatim-flatnode:/nominatim/flatnode \
 {% endif %}
   -v {{ nominatim_data_dir }}/import-extratags.style:/usr/local/etc/nominatim/import-extratags.style \
-  -v nominatim-postgres:/var/lib/postgresql/14/main:z \
+  -v nominatim-postgres:/var/lib/postgresql/16/main:z \
   ${CONTAINER_IMAGE}
 
 ExecStop=-podman stop ${CONTAINER_NAME}
