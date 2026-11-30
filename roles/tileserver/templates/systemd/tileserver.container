@@ -28,7 +28,9 @@ TimeoutStartSec=0
 Restart=always
 RestartSec=20
 
+{% if tileserver_notify %}
 ExecStartPre=-send-to-matrix "🗺️ Restarting tileserver on {{ matrix_hostname }}"
+{% endif %}
 
 # can be re-enabled when https://github.com/systemd/systemd/issues/41871 is resolved
 MemoryMax=80%
