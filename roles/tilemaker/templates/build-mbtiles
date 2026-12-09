@@ -27,6 +27,12 @@ podman rm ${CONTAINER_NAME} || true
 send-to-matrix "🏗️ Starting tilemaker on {{ matrix_hostname }}"
 {% endif %}
 
+{% if tilemaker_delete_pbf %}
+# temporary: delete the OSM PBF file so that it is freshly downloaded
+echo "Deleting ${PBF_FILE}"
+rm -f ${PBF_FILE}
+{% endif %}
+
 if [ -f "$PBF_FILE" ]; then
   echo "$PBF_FILE exists. Downloading updates."
   pyosmium-up-to-date -v $PBF_FILE

@@ -15,5 +15,8 @@ tilemaker_notify: true
 # deletes all pbf files in /var/tilemaker on the first Saturday of the month,
 # to prevent corrupted pbf files from using pyosmium-up-to-date
 tilemaker_cleanup: false
+# TEMPORARY: deletes the OSM pbf file at the start of each build so that it's re-downloaded
+# instead of being updated with pyosmium-up-to-date. this option will be removed again.
+tilemaker_delete_pbf: false
 
 tileserver_restart_on_tilemaker_termination: false
