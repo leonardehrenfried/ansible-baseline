@@ -12,6 +12,25 @@
     create_home: True
     shell: /bin/bash
     state: present
+  register: otp_user
+
+- name: Create podman config folder for user otp
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: otp
+    group: otp
+  with_items:
+    - "{{ otp_user.home }}/.config"
+    - "{{ otp_user.home }}/.config/containers"
+
+- name: Configure rootless podman networking for user otp
+  ansible.builtin.template:
+    src: containers.conf
+    dest: "{{ otp_user.home }}/.config/containers/containers.conf"
+    owner: otp
+    group: otp
+    mode: "0644"
 
 - name: Create folder for graph build
   ansible.builtin.file:

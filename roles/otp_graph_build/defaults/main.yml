@@ -10,3 +10,20 @@ otp_graph_build_jvm_opts: "-Xmx6G"
 
 ## when does the graph build run, systemd calendar syntax
 graph_build_calendar: "*-*-* 01:00:00"
+
+# Network options for the rootless graph build container (Podman 5+ uses pasta for rootless networking).
+# By default pasta copies the host's addresses into the container, so connecting to a domain
+# served by this very host (e.g. a GTFS file behind its own Caddy) is refused. Giving the container
+# private addresses makes those connections leave the container and reach the host.
+# Set to [] to keep pasta's default behaviour.
+otp_graph_build_pasta_options:
+  - "-a"
+  - "10.0.2.100"
+  - "-n"
+  - "24"
+  - "-g"
+  - "10.0.2.2"
+  - "-a"
+  - "fd00::100"
+  - "-g"
+  - "fd00::2"
