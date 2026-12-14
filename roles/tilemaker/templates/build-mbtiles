@@ -35,7 +35,9 @@ rm -f ${PBF_FILE}
 
 if [ -f "$PBF_FILE" ]; then
   echo "$PBF_FILE exists. Downloading updates."
-  pyosmium-up-to-date -v $PBF_FILE
+  # temporarily using pyosmium from pypi because of https://github.com/osmcode/pyosmium/issues/334
+  # when the Ubuntu/Debian repos have 4.4.0 we can remove this
+  {{ osmium_venv }}/bin/pyosmium-up-to-date -v $PBF_FILE
 
 {% if tilemaker_check_referential_integrity %}
   echo "Checking referential integrity of ${PBF_FILE}"
