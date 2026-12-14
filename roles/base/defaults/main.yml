@@ -4,3 +4,6 @@ timezone: Europe/Berlin
 removed_users: []
 
 sudo_group: "{{ 'sudo' if ansible_facts['distribution'] == 'Debian' or ansible_facts['distribution'] == 'Ubuntu' else 'wheel' }}"
+
+# Only allow key-based logins to sshd (turns off password and keyboard-interactive auth).
+sshd_key_only_authentication: false

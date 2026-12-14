@@ -123,3 +123,27 @@
   notify:
     - Reload systemd
     - Restart apt daily upgrade timer
+
+# sshd uses the first value it reads for each option, so a low prefix wins
+# over drop-ins such as cloud-init's 50-cloud-init.conf.
+- name: Restrict sshd to key-based authentication
+  when: sshd_key_only_authentication
+  ansible.builtin.copy:
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+    dest: /etc/ssh/sshd_config.d/00-disable-password-auth.conf
+    mode: "0644"
+    owner: root
+    group: root
+    validate: /usr/sbin/sshd -t -f %s
+  notify:
+    - Reload sshd
+
+- name: Remove sshd key-only authentication override
+  when: not sshd_key_only_authentication
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d/00-disable-password-auth.conf
+    state: absent
+  notify:
+    - Reload sshd
