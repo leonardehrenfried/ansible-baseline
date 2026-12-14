@@ -3,10 +3,23 @@
   apt:
     state: latest
     name:
-      - pyosmium
       - osmium-tool
       - curl
       - rsync
+      - python3-venv
+      - python3-full
+
+- name: Create osmium virtualenv
+  ansible.builtin.command: python3 -m venv {{ osmium_venv }}
+  args:
+    creates: "{{ osmium_venv }}/bin/python"
+
+- name: Install pyosmium 4.4.0 from PyPI into the osmium virtualenv
+  ansible.builtin.pip:
+    # the pyosmium project is published on PyPI under the name "osmium"
+    name: osmium==4.4.0
+    virtualenv: "{{ osmium_venv }}"
+    state: present
 
 - name: Create data directory
   file:
